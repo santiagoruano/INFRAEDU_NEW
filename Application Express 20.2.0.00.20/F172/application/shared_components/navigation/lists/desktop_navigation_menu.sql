@@ -1,0 +1,264 @@
+prompt --application/shared_components/navigation/lists/desktop_navigation_menu
+begin
+--   Manifest
+--     LIST: Desktop Navigation Menu
+--   Manifest End
+wwv_flow_api.component_begin (
+ p_version_yyyy_mm_dd=>'2020.10.01'
+,p_release=>'20.2.0.00.20'
+,p_default_workspace_id=>158726421981847908
+,p_default_application_id=>172
+,p_default_id_offset=>0
+,p_default_owner=>'INFRAE'
+);
+wwv_flow_api.create_list(
+ p_id=>wwv_flow_api.id(162620195861467283)
+,p_name=>'Desktop Navigation Menu'
+,p_list_status=>'PUBLIC'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162854815536468229)
+,p_list_item_display_sequence=>10
+,p_list_item_link_text=>'Inicio'
+,p_list_item_link_target=>'f?p=&APP_ID.:10:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-home'
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163816491543624737)
+,p_list_item_display_sequence=>20
+,p_list_item_link_text=>'Banco de Proyectos'
+,p_list_item_link_target=>'#'
+,p_list_item_icon=>'fa-design'
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162999766525469548)
+,p_list_item_display_sequence=>140
+,p_list_item_link_text=>'Instituciones'
+,p_list_item_link_target=>'f?p=&APP_ID.:25:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-building-o'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_security_scheme=>wwv_flow_api.id(163387367984794053)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163014369395469637)
+,p_list_item_display_sequence=>150
+,p_list_item_link_text=>'Sedes'
+,p_list_item_link_target=>'f?p=&APP_ID.:27:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-university'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_security_scheme=>wwv_flow_api.id(163387367984794053)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163028938329469727)
+,p_list_item_display_sequence=>160
+,p_list_item_link_text=>'Municipios'
+,p_list_item_link_target=>'f?p=&APP_ID.:29:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-database-wrench'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163832964741870369)
+,p_list_item_display_sequence=>210
+,p_list_item_link_text=>'Proyectos'
+,p_list_item_link_target=>'f?p=&APP_ID.:8:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-edit'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(168521491687254479)
+,p_list_item_display_sequence=>250
+,p_list_item_link_text=>'Beneficiarios'
+,p_list_item_link_target=>'f?p=&APP_ID.:12:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-clipboard-user'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'12,38'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(168566161904975224)
+,p_list_item_display_sequence=>260
+,p_list_item_link_text=>'Proyecto-Sede'
+,p_list_item_link_target=>'f?p=&APP_ID.:39:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-box-plot-chart'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'39,40'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(168578099982030508)
+,p_list_item_display_sequence=>270
+,p_list_item_link_text=>'Etnias'
+,p_list_item_link_target=>'f?p=&APP_ID.:41:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-address-card-o'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_security_scheme=>wwv_flow_api.id(163387367984794053)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'41,42'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(168590446426191470)
+,p_list_item_display_sequence=>280
+,p_list_item_link_text=>'Sectores'
+,p_list_item_link_target=>'f?p=&APP_ID.:43:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-badges'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'43,44'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(168600716147226386)
+,p_list_item_display_sequence=>290
+,p_list_item_link_text=>'Secretarias'
+,p_list_item_link_target=>'f?p=&APP_ID.:45:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-address-book-o'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_security_scheme=>wwv_flow_api.id(163387367984794053)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'45,46'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(168610800548252450)
+,p_list_item_display_sequence=>300
+,p_list_item_link_text=>'Departamentos'
+,p_list_item_link_target=>'f?p=&APP_ID.:47:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-cloud-chart'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_parent_list_item_id=>wwv_flow_api.id(163816491543624737)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'47,48'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_display_sequence=>30
+,p_list_item_link_text=>unistr('Gestion Contrataci\00F3n')
+,p_list_item_link_target=>'#'
+,p_list_item_icon=>'fa-briefcase'
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162877233931468257)
+,p_list_item_display_sequence=>70
+,p_list_item_link_text=>'Contratos'
+,p_list_item_link_target=>'f?p=&APP_ID.:36:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-notebook'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162900432987468571)
+,p_list_item_display_sequence=>80
+,p_list_item_link_text=>'Contratistas'
+,p_list_item_link_target=>'f?p=&APP_ID.:13:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-user-wrench'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_security_scheme=>wwv_flow_api.id(163387367984794053)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162918748774468803)
+,p_list_item_display_sequence=>90
+,p_list_item_link_text=>'CDP'
+,p_list_item_link_target=>'f?p=&APP_ID.:15:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-cube'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162934399061468964)
+,p_list_item_display_sequence=>100
+,p_list_item_link_text=>'RP'
+,p_list_item_link_target=>'f?p=&APP_ID.:17:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-feed'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162949902360469128)
+,p_list_item_display_sequence=>110
+,p_list_item_link_text=>'Comprobantes'
+,p_list_item_link_target=>'f?p=&APP_ID.:19:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-bullseye'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162965685992469288)
+,p_list_item_display_sequence=>120
+,p_list_item_link_text=>'Seguimiento'
+,p_list_item_link_target=>'f?p=&APP_ID.:21:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-calendar-check-o'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162982258919469411)
+,p_list_item_display_sequence=>130
+,p_list_item_link_text=>'Adiciones'
+,p_list_item_link_target=>'f?p=&APP_ID.:23:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-table'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163843845729045682)
+,p_list_item_display_sequence=>220
+,p_list_item_link_text=>unistr('Asignaci\00F3n Proyecto a Contrato')
+,p_list_item_link_target=>'f?p=&APP_ID.:54:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-calendar-pointer'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'54,55'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(166299916174971513)
+,p_list_item_display_sequence=>240
+,p_list_item_link_text=>'Expediente Contractual'
+,p_list_item_link_target=>'f?p=&APP_ID.:11:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-address-book'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_parent_list_item_id=>wwv_flow_api.id(163814806631615281)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'11'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163817033913633349)
+,p_list_item_display_sequence=>40
+,p_list_item_link_text=>unistr('Administraci\00F3n')
+,p_list_item_link_target=>'#'
+,p_list_item_icon=>'fa-area-chart'
+,p_security_scheme=>wwv_flow_api.id(169370459962698335)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(162800801742467629)
+,p_list_item_display_sequence=>50
+,p_list_item_link_text=>'Usuario'
+,p_list_item_link_target=>'f?p=&APP_ID.:4:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-male'
+,p_parent_list_item_id=>wwv_flow_api.id(163817033913633349)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_api.create_list_item(
+ p_id=>wwv_flow_api.id(163854411337306118)
+,p_list_item_display_sequence=>60
+,p_list_item_link_text=>'Dashboard General'
+,p_list_item_link_target=>'f?p=&APP_ID.:56:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-bar-chart'
+,p_list_item_disp_cond_type=>'NEVER'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'56'
+);
+wwv_flow_api.component_end;
+end;
+/
