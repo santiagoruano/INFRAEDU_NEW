@@ -1,0 +1,122 @@
+-- =====================================================================
+-- Objeto: Package Body PKG_PROYECTO
+-- Fuente: SCRIPT BASE DE DATOS INFRAE.sql
+-- Generado para versionamiento en repositorio.
+-- =====================================================================
+
+CREATE OR REPLACE PACKAGE BODY "INFRAE"."PKG_PROYECTO" AS
+
+    PROCEDURE CREAR(
+        P_NOMBRE_PROYECTO    IN VARCHAR2,
+        P_ESTADO_PROYECTO    IN VARCHAR2,
+        P_VIGENCIA_PROYECTO  IN NUMBER,
+        P_MODALIDAD_PROYECTO IN VARCHAR2,
+        P_ALCANCE_PROYECTO   IN VARCHAR2,
+        P_OBJETO_PROYECTO    IN VARCHAR2,
+        P_VALOR_PROYECTO     IN NUMBER,
+        P_OBSERVACIONES      IN VARCHAR2,
+        P_SECTOR_ID          IN NUMBER,
+        P_SECRETARIA_ID      IN NUMBER,
+        P_ID_OUT             OUT NUMBER
+    ) IS
+    BEGIN
+        SELECT SEQ_PROYECTO.NEXTVAL
+        INTO P_ID_OUT
+        FROM DUAL;
+
+        INSERT INTO INFRA_PROYECTO(
+            ID_PROYECTO,
+            NOMBRE_PROYECTO,
+            ESTADO_PROYECTO,
+            VIGENCIA_PROYECTO,
+            MODALIDAD_PROYECTO,
+            ALCANCE_PROYECTO,
+            OBJETO_PROYECTO,
+            VALOR_PROYECTO,
+            OBSERVACIONES,
+            SECTOR_ID,
+            SECRETARIA_ID
+        )
+        VALUES(
+            P_ID_OUT,
+            P_NOMBRE_PROYECTO,
+            P_ESTADO_PROYECTO,
+            P_VIGENCIA_PROYECTO,
+            P_MODALIDAD_PROYECTO,
+            P_ALCANCE_PROYECTO,
+            P_OBJETO_PROYECTO,
+            P_VALOR_PROYECTO,
+            P_OBSERVACIONES,
+            P_SECTOR_ID,
+            P_SECRETARIA_ID
+        );
+    END CREAR;
+
+    PROCEDURE ACTUALIZAR(
+        P_ID_PROYECTO        IN NUMBER,
+        P_NOMBRE_PROYECTO    IN VARCHAR2,
+        P_ESTADO_PROYECTO    IN VARCHAR2,
+        P_VIGENCIA_PROYECTO  IN NUMBER,
+        P_MODALIDAD_PROYECTO IN VARCHAR2,
+        P_ALCANCE_PROYECTO   IN VARCHAR2,
+        P_OBJETO_PROYECTO    IN VARCHAR2,
+        P_VALOR_PROYECTO     IN NUMBER,
+        P_OBSERVACIONES      IN VARCHAR2,
+        P_SECTOR_ID          IN NUMBER,
+        P_SECRETARIA_ID      IN NUMBER
+    ) IS
+    BEGIN
+        UPDATE INFRA_PROYECTO
+        SET NOMBRE_PROYECTO    = P_NOMBRE_PROYECTO,
+            ESTADO_PROYECTO    = P_ESTADO_PROYECTO,
+            VIGENCIA_PROYECTO  = P_VIGENCIA_PROYECTO,
+            MODALIDAD_PROYECTO = P_MODALIDAD_PROYECTO,
+            ALCANCE_PROYECTO   = P_ALCANCE_PROYECTO,
+            OBJETO_PROYECTO    = P_OBJETO_PROYECTO,
+            VALOR_PROYECTO     = P_VALOR_PROYECTO,
+            OBSERVACIONES      = P_OBSERVACIONES,
+            SECTOR_ID          = P_SECTOR_ID,
+            SECRETARIA_ID      = P_SECRETARIA_ID
+        WHERE ID_PROYECTO = P_ID_PROYECTO;
+    END ACTUALIZAR;
+
+    PROCEDURE ELIMINAR(
+        P_ID_PROYECTO IN NUMBER
+    ) IS
+    BEGIN
+        DELETE FROM INFRA_PROYECTO
+        WHERE ID_PROYECTO = P_ID_PROYECTO;
+    END ELIMINAR;
+
+    FUNCTION OBTENER(
+        P_ID_PROYECTO IN NUMBER
+    ) RETURN SYS_REFCURSOR IS
+        C SYS_REFCURSOR;
+    BEGIN
+        OPEN C FOR
+            SELECT *
+            FROM INFRA_PROYECTO
+            WHERE ID_PROYECTO = P_ID_PROYECTO;
+
+        RETURN C;
+    END OBTENER;
+
+    FUNCTION LISTAR RETURN SYS_REFCURSOR IS
+        C SYS_REFCURSOR;
+    BEGIN
+        OPEN C FOR
+            SELECT P.*,
+                   S.NOMBRE_SECTOR,
+                   SC.NOMBRE_SECRETARIA
+            FROM INFRA_PROYECTO P
+            LEFT JOIN INFRA_SECTOR S
+              ON S.ID_SECTOR = P.SECTOR_ID
+            LEFT JOIN INFRA_SECRETARIA SC
+              ON SC.ID_SECRETARIA = P.SECRETARIA_ID
+            ORDER BY P.ID_PROYECTO;
+
+        RETURN C;
+    END LISTAR;
+
+END PKG_PROYECTO;
+/
